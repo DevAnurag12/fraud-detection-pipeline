@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fraud_db
+    environment:
+      POSTGRES_USER: fraud_user
+      POSTGRES_PASSWORD: fraud_pass
+      POSTGRES_DB: fraud_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - fraud_pgdata:/var/lib/postgresql/data
+
+volumes:
+  fraud_pgdata:
