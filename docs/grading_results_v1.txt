@@ -1,0 +1,11 @@
+is_fraud       0    1
+verdict              
+approve    29537    7
+ask_proof    286   20
+flag          47  103
+payments graded: 30000 | fraud among them: 130
+fraud caught (flag or ask_proof): 94.6 %
+fraud flagged outright: 79.2 %
+honest payments flagged: 0.16 %
+honest payments asked for proof: 0.96 %
+median checking time (ms): 22.8 | 95th percentile: 129.9
