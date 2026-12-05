@@ -11,5 +11,11 @@ services:
     volumes:
       - fraud_pgdata:/var/lib/postgresql/data
 
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: fraud_kafka
+    ports:
+      - "9092:9092"
+
 volumes:
   fraud_pgdata:
