@@ -1,0 +1,9 @@
+FROM python:3.10-slim
+RUN apt-get update && apt-get install -y --no-install-recommends default-jre-headless libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY wheels /wheels
+RUN pip install --no-index --find-links=/wheels pyspark==3.5.3 py4j==0.10.9.7 pandas==2.3.3 numpy==2.2.6 scikit-learn==1.7.2 joblib==1.6.0 psycopg2-binary pyarrow
+RUN pip install --no-index --find-links=/wheels --no-deps xgboost==3.2.0
+RUN python -c "import xgboost; print('xgboost loads', xgboost.__version__)"
+RUN chmod -R +x /usr/local/lib/python3.10/site-packages/pyspark/bin /usr/local/lib/python3.10/site-packages/pyspark/sbin
+WORKDIR /app

@@ -1,15 +1,16 @@
 """Small helper for talking to the PostgreSQL register."""
+import os
 import psycopg2
 from psycopg2.extras import execute_values
 
-DB_SETTINGS = dict(host="localhost", port=5433, dbname="fraud_db",
-                   user="fraud_user", password="fraud_pass")
+DB_SETTINGS = dict(host=os.getenv("DB_HOST", "localhost"), port=int(os.getenv("DB_PORT", "5433")),
+                   dbname="fraud_db", user="fraud_user", password="fraud_pass")
 
 
 def connect():
     return psycopg2.connect(**DB_SETTINGS)
 
-
+                                                                
 INSERT_VERDICTS = """
 INSERT INTO checked_payments
  (payment_id, card_id, event_time, amount, merchant, category,
