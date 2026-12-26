@@ -2,7 +2,7 @@
 
 A pipeline that scores card payments for fraud one at a time, within milliseconds. It decides to approve, ask for extra proof (OTP-style), or flag, saves every verdict with plain-language reasons, and shows the results on a live dashboard. Built on a public **simulated** card-payment dataset, with payments replayed as a live stream.
 
-**[Watch the demo video (Google Drive, about 2 minutes)](https://drive.google.com/file/d/1M7vOE5UBoYEDGPvTW-4kdyorrAQNGa4M/view?usp=sharing)**: payments stream through Kafka, Spark runs the fraud checker on each one, and the results appear live. The video is trimmed to remove waiting time; a full 3,000-payment run takes several minutes.
+**[Watch the demo video (Google Drive, about 6 minutes)](https://drive.google.com/file/d/1M7vOE5UBoYEDGPvTW-4kdyorrAQNGa4M/view?usp=sharing)**: payments stream through Kafka, Spark runs the fraud checker on each one, and the results appear live. The video is trimmed to remove waiting time; a full 3,000-payment run takes several minutes.
 
 ## Architecture
 
